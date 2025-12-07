@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered GitHub Issue Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI-Powered GitHub Issue Assistant</h1>
+        </header>
+
+        <main>
+            <form id="issueForm" class="issue-form">
+                <div class="form-group">
+                    <label for="repoUrl">GitHub Repository URL</label>
+                    <input 
+                        type="text" 
+                        id="repoUrl" 
+                        name="repoUrl" 
+                        placeholder="https://github.com/owner/repo"
+                        required
+                    >
+                    <small>Enter the full GitHub repository URL (public repositories only)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="issueNumber">Issue Number</label>
+                    <input 
+                        type="number" 
+                        id="issueNumber" 
+                        name="issueNumber" 
+                        placeholder="123"
+                        min="1"
+                        required
+                    >
+                    <small>Enter the issue number to analyze</small>
+                </div>
+
+                <button type="submit" id="submitBtn" class="submit-btn">
+                    <span id="submitText">Analyze Issue</span>
+                    <span id="loadingSpinner" class="spinner hidden">⏳</span>
+                </button>
+            </form>
+
+            <div id="errorMessage" class="error-message hidden"></div>
+
+            <div id="results" class="results hidden">
+                <h2>Analysis Results</h2>
+                <div class="result-card">
+                    <div class="result-section">
+                        <h3>JSON Output</h3>
+                        <pre id="jsonOutput" class="json-output"></pre>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Hugging Face LLM & GitHub API</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
