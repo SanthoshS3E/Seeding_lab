@@ -195,6 +195,23 @@ main {
     word-wrap: break-word;
 }
 
+/* JSON Output */
+.json-output {
+    background: #f4f4f4;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 16px;
+    color: #333;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
 /* Labels */
 .labels-container {
     display: flex;
@@ -240,5 +257,6 @@ footer {
         padding: 20px;
     }
 }
+
 
 

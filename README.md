@@ -120,7 +120,8 @@ Analyze a GitHub issue.
   "type": "Bug",
   "priority_score": "3 - Medium priority",
   "suggested_labels": ["bug", "high-priority"],
-  "potential_impact": "Impact description..."
+  "potential_impact": "Impact description...",
+  "recommended_action": "Simple actionable next step..."
 }
 ```
 
@@ -183,6 +184,7 @@ Health check endpoint.
 This project is created for the Seedling Labs Engineering Intern Craft Case.
 
 ---
+
 
 
 

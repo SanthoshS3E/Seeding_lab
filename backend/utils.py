@@ -15,7 +15,7 @@ def validate_json_structure(data: Dict[str, Any]) -> bool:
     Returns:
         True if valid, False otherwise
     """
-    required_fields = ['summary', 'type', 'priority_score', 'suggested_labels', 'potential_impact']
+    required_fields = ['summary', 'type', 'priority_score', 'suggested_labels', 'potential_impact', 'recommended_action']
     
     for field in required_fields:
         if field not in data:
@@ -61,5 +61,6 @@ def format_success_response(data: Dict[str, Any]) -> tuple:
         Tuple of (response_dict, status_code)
     """
     return data, 200
+
 
 

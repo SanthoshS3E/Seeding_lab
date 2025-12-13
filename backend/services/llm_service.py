@@ -81,7 +81,8 @@ class LLMService:
                 'type': str,
                 'priority_score': str,
                 'suggested_labels': list,
-                'potential_impact': str
+                'potential_impact': str,
+                'recommended_action': str
             }
             
         Raises:
@@ -90,13 +91,29 @@ class LLMService:
         prompt = self._format_prompt(repo_url, issue_title, issue_body, issue_comments)
 
         if not self.api_key:
-            # Mock response when no API key is provided
+            # Mock response when no API key is provided - generate based on issue content
+            issue_lower = issue_title.lower()
+            if 'error' in issue_lower or 'fail' in issue_lower or 'crash' in issue_lower:
+                recommended_action = 'Check application logs and error stack traces for detailed failure information.'
+            elif 'performance' in issue_lower or 'slow' in issue_lower or 'lag' in issue_lower:
+                recommended_action = 'Profile the application performance and identify bottlenecks using monitoring tools.'
+            elif 'ui' in issue_lower or 'display' in issue_lower or 'render' in issue_lower:
+                recommended_action = 'Inspect browser developer tools for CSS/JS errors and test on different browsers.'
+            elif 'api' in issue_lower or 'endpoint' in issue_lower or 'request' in issue_lower:
+                recommended_action = 'Verify API request/response formats and check network connectivity.'
+            else:
+                recommended_action = 'Gather more context about the issue and test in a development environment.'
+
+            # Truncate summary to prevent overflow
+            truncated_title = issue_title[:50] + '...' if len(issue_title) > 50 else issue_title
+
             return {
-                'summary': f"A one-sentence summary of the user's problem or request based on: {issue_title}.",
+                'summary': f"User reports an issue with {truncated_title.lower()}.",
                 'type': 'bug',
                 'priority_score': '3 - Medium priority based on issue complexity',
                 'suggested_labels': ['bug', 'enhancement', 'help-wanted'],
-                'potential_impact': 'A brief sentence on user impact if bug.'
+                'potential_impact': 'Affects user experience and functionality.',
+                'recommended_action': recommended_action
             }
 
         # Prepare API request
@@ -146,7 +163,7 @@ class LLMService:
             analysis = json.loads(json_text)
 
             # Validate required fields
-            required_fields = ['summary', 'type', 'priority_score', 'suggested_labels', 'potential_impact']
+            required_fields = ['summary', 'type', 'priority_score', 'suggested_labels', 'potential_impact', 'recommended_action']
             for field in required_fields:
                 if field not in analysis:
                     raise Exception(f"Missing required field: {field}")
@@ -173,5 +190,6 @@ class LLMService:
             return text[start_idx:end_idx + 1]
         
         return None
+
 
 

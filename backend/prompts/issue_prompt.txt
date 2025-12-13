@@ -17,15 +17,17 @@ You will be given:
 
 Your job is to:
 
-- Understand the user's request/problem from the issue.
+- Provide a concise one-sentence summary of the issue.
 
-- Classify the issue type.
+- Classify the issue type (bug, feature, enhancement, question, etc.).
 
-- Assign a priority score with justification.
+- Assign a priority score (1-5) with brief justification.
 
-- Suggest relevant GitHub issue labels.
+- Suggest 2-3 relevant GitHub issue labels.
 
 - Briefly mention potential user impact.
+
+- Recommend a specific, actionable debugging or resolution step tailored to the issue content and type.
 
 
 
@@ -53,7 +55,9 @@ Your job is to:
 
   "suggested_labels": [],
 
-  "potential_impact": ""
+  "potential_impact": "",
+
+  "recommended_action": ""
 
 }
 
@@ -70,5 +74,6 @@ Issue Body: {{issue_body}}
 Issue Comments: {{issue_comments}}
 
 --- ISSUE DATA END ---
+
 
 
